@@ -12,9 +12,6 @@
     "desktop:build": "vite build && electron-builder",
     "desktop:build:win": "vite build && electron-builder --win",
     "desktop:build:portable": "vite build && electron-builder --win portable",
-    "compile:exe": "node scripts/build-local-exe.cjs",
-    "compile:exe:portable": "node scripts/build-local-exe.cjs --portable",
-    "compile:exe:nsis": "node scripts/build-local-exe.cjs --nsis",
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit"
   },

@@ -149,7 +149,7 @@ export default function ControlDock({
           onClick={onOpenExeCompiler}
           className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-[#181d25] border border-white/12 text-xs font-medium text-slate-200 hover:text-amber-300 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
-          <Cpu className="w-3.5 h-3.5 text-amber-400" />
+          <Github className="w-3.5 h-3.5 text-amber-400" />
           <span>Compile .EXE</span>
         </button>
       </div>

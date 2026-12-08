@@ -106,7 +106,7 @@ function buildAppMenu() {
         },
         { type: 'separator' },
         {
-          label: 'Compile to Windows .EXE (Local & Cloud)...',
+          label: 'GitHub .EXE Cloud Compiler...',
           accelerator: 'CmdOrCtrl+Shift+E',
           click: () => sendMenuCommand('open-compiler'),
         },
