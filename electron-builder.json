@@ -1,0 +1,46 @@
+{
+  "appId": "com.rotocaststudio.app",
+  "productName": "Rotocast Studio",
+  "directories": {
+    "output": "release"
+  },
+  "files": [
+    "dist/**/*",
+    "electron/**/*",
+    "public/pwa-512x512.png"
+  ],
+  "win": {
+    "target": [
+      {
+        "target": "nsis",
+        "arch": ["x64"]
+      },
+      {
+        "target": "portable",
+        "arch": ["x64"]
+      }
+    ],
+    "icon": "public/pwa-512x512.png",
+    "artifactName": "${productName}-${version}-${target}.${ext}"
+  },
+  "nsis": {
+    "oneClick": false,
+    "allowToChangeInstallationDirectory": true,
+    "createDesktopShortcut": true,
+    "createStartMenuShortcut": true,
+    "shortcutName": "Rotocast Studio"
+  },
+  "portable": {
+    "artifactName": "${productName}-Portable.${ext}"
+  },
+  "mac": {
+    "target": ["dmg"],
+    "category": "public.app-category.graphics-design",
+    "icon": "public/pwa-512x512.png"
+  },
+  "linux": {
+    "target": ["AppImage"],
+    "category": "Graphics",
+    "icon": "public/pwa-512x512.png"
+  }
+}

@@ -1,0 +1,113 @@
+name: Compile Windows EXE
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+    inputs:
+      target:
+        description: 'Windows Executable Target'
+        required: true
+        default: 'both'
+        type: choice
+        options:
+          - both (Installer + Portable)
+          - nsis (Wizard Installer .exe)
+          - portable (Single Standalone .exe)
+      arch:
+        description: 'CPU Architecture'
+        required: true
+        default: 'x64'
+        type: choice
+        options:
+          - x64
+          - arm64
+          - ia32
+      publish_release:
+        description: 'Publish as GitHub Release?'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  compile-windows-exe:
+    name: Build Windows EXE (${{ inputs.arch || 'x64' }})
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci || npm install
+
+      - name: Verify build and compile web bundle
+        run: npm run build
+
+      - name: Install Electron build tools
+        run: npm install -D electron@^33.0.0 electron-builder@^25.0.0
+
+      - name: Compile Windows Executable (.exe)
+        shell: bash
+        run: |
+          TARGET="${{ inputs.target || 'both' }}"
+          ARCH="${{ inputs.arch || 'x64' }}"
+          
+          if [[ "$TARGET" == *"portable"* ]]; then
+            echo "Compiling Portable Windows .exe ($ARCH)..."
+            npx electron-builder --win portable --${ARCH} --publish never
+          elif [[ "$TARGET" == *"nsis"* ]]; then
+            echo "Compiling NSIS Setup Installer .exe ($ARCH)..."
+            npx electron-builder --win nsis --${ARCH} --publish never
+          else
+            echo "Compiling both NSIS Installer and Portable .exe ($ARCH)..."
+            npx electron-builder --win nsis portable --${ARCH} --publish never
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Generate SHA-256 Checksums
+        shell: pwsh
+        run: |
+          Get-ChildItem -Path release -Filter *.exe | ForEach-Object {
+            $hash = (Get-FileHash -Path $_.FullName -Algorithm SHA256).Hash
+            "$hash  $($_.Name)" | Out-File -FilePath "$($_.FullName).sha256" -Encoding ascii
+            Write-Host "Generated SHA256 for $($_.Name): $hash"
+          }
+
+      - name: Upload Compiled Windows EXE Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rotocast-Studio-Windows-${{ inputs.arch || 'x64' }}-EXE
+          path: |
+            release/*.exe
+            release/*.sha256
+            release/*.blockmap
+          retention-days: 60
+          if-no-files-found: error
+
+      - name: Create or Update GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v') || inputs.publish_release == true
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            release/*.exe
+            release/*.sha256
+          draft: false
+          prerelease: false
+          generate_release_notes: true
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

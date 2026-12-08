@@ -1,0 +1,6 @@
+{
+  "name": "Rotocast Studio",
+  "description": "Two-part open-pour and plug vinyl toy rotocast mould generator for 3D printing with self-aligning registration keys and matte or gloss cavity surface topology.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

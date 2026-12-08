@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+  <rect width="512" height="512" rx="96" fill="#101318" />
+  <rect x="44" y="44" width="424" height="424" rx="72" fill="#181D25" stroke="#2D3646" stroke-width="8" />
+  <!-- Left Mould Half -->
+  <path d="M124 136h104v76a44 44 0 0 0 0 88v76H124a20 20 0 0 1-20-20V156a20 20 0 0 1 20-20z" fill="#D6D3CB" />
+  <!-- Right Mould Half -->
+  <path d="M284 136h104a20 20 0 0 1 20 20v200a20 20 0 0 1-20 20H284v-76a44 44 0 0 0 0-88v-76z" fill="#7A8596" />
+  <!-- Registration Key Pins -->
+  <rect x="224" y="162" width="38" height="22" rx="6" fill="#F59E0B" />
+  <rect x="224" y="328" width="38" height="22" rx="6" fill="#F59E0B" />
+  <!-- Bottom Pour Plug -->
+  <path d="M216 376h80l-12-34h-56l-12 34z" fill="#F59E0B" />
+  <rect x="200" y="376" width="112" height="22" rx="6" fill="#D97706" />
+</svg>
